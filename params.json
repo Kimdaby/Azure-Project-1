@@ -1,0 +1,30 @@
+{
+    "$schema": "https://schema.management.azure.com/schemas/2015-01-01/deploymentParameters.json#",
+    "contentVersion": "1.0.0.0",
+    "parameters": {
+        "location": {
+            "value": "eastus"
+        },
+        "adminUsername": {
+            "value": "ykim"
+        },
+        "sshPublicKey": {
+            "value": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIH7N1jLq02+cQekcbQaYPoCxOdoCLRyGYu+jN+0+vbRK davidhkim22@gmail.com"
+        },
+        "vnetName": {
+            "value": "ykim-vnet"
+        },
+        "webVmName": {
+            "value": "ykim-web-vm"
+        },
+        "appVmName": {
+            "value": "ykim-app-vm"
+        },
+        "storagePrefix": {
+            "value": "ykimdata"
+        },
+        "containerName": {
+            "value": "ykimcontainer"
+        }
+    }
+}
