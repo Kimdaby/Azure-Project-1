@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Coca-Cola Varieties Guide</title>
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      :root {
+        --bg: #f6f7fb;
+        --card: #ffffff;
+        --text: #111827;
+        --muted: #4b5563;
+        --border: rgba(17, 24, 39, 0.1);
+        --shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+        --red1: #c8102e;
+        --red2: #7a0015;
+      }
+      body {
+        font-family:
+          system-ui,
+          -apple-system,
+          Segoe UI,
+          Roboto,
+          Arial,
+          sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.6;
+      }
+      .hero {
+        background: linear-gradient(135deg, var(--red1), var(--red2));
+        color: white;
+        padding: 3.25rem 1.25rem;
+      }
+      .hero__inner {
+        max-width: 1100px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 1.5rem;
+        align-items: center;
+      }
+      h1 {
+        font-size: clamp(1.8rem, 3vw, 2.7rem);
+        margin-bottom: 0.5rem;
+      }
+      .mutedHero {
+        color: rgba(255, 255, 255, 0.88);
+      }
+      .content {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 2rem 1.25rem 3rem;
+      }
+      .section {
+        margin-top: 2rem;
+      }
+      .section h2 {
+        font-size: 1.35rem;
+        margin-bottom: 0.75rem;
+      }
+      .note {
+        color: #4b5563;
+        margin-top: 0.5rem;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 1rem;
+        margin-top: 1rem;
+      }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 1rem;
+        box-shadow: var(--shadow);
+      }
+      .card h3 {
+        margin-bottom: 0.5rem;
+        color: var(--red1);
+      }
+      .list {
+        list-style: none;
+        margin-top: 0.5rem;
+      }
+      .list li {
+        padding: 0.25rem 0;
+      }
+      .fact {
+        margin-top: 0.75rem;
+        padding-top: 0.75rem;
+        border-top: 1px solid var(--border);
+        color: #4b5563;
+        font-size: 0.95rem;
+      }
+      .tableWrap {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 0.5rem;
+        overflow: auto;
+        box-shadow: var(--shadow);
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 820px;
+      }
+      th,
+      td {
+        text-align: left;
+        padding: 0.75rem;
+        border-bottom: 1px solid var(--border);
+        vertical-align: top;
+      }
+      th {
+        font-size: 0.9rem;
+        color: #4b5563;
+      }
+      tbody tr:hover {
+        background: rgba(200, 16, 46, 0.05);
+      }
+      .facts {
+        display: flex;
+        gap: 0.5rem;
+        flex-wrap: wrap;
+      }
+      .chip {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        padding: 0.45rem 0.7rem;
+        box-shadow: var(--shadow);
+        font-size: 0.95rem;
+      }
+      .footer {
+        text-align: center;
+        padding: 1.5rem 1rem;
+        color: #4b5563;
+      }
+      .canRow {
+        display: flex;
+        gap: 0.75rem;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+      }
+      .canCard {
+        background: rgba(255, 255, 255, 0.12);
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        border-radius: 16px;
+        padding: 0.75rem;
+        width: 150px;
+      }
+      .canLabel {
+        font-weight: 700;
+        font-size: 0.9rem;
+        margin-bottom: 0.5rem;
+      }
+
+      /* New: better hero images */
+      .canImg {
+        width: 100%;
+        height: 170px;
+        object-fit: contain;
+        display: block;
+        filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.18));
+      }
+
+      @media (max-width: 900px) {
+        .hero__inner {
+          grid-template-columns: 1fr;
+        }
+        .canRow {
+          justify-content: flex-start;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="hero">
+      <div class="hero__inner">
+        <div>
+          <h1>The World of Coca-Cola</h1>
+          <p class="mutedHero">
+            A quick guide to popular Coke varieties, nutrition facts, and fun
+            history
+          </p>
+          <p class="mutedHero">
+            Nutrition values shown are typical for a 12 oz serving unless noted.
+            Always check your label.
+          </p>
+        </div>
+
+        <!-- Updated: real product photos (Wikimedia Commons hosted) -->
+        <div class="canRow" aria-hidden="true">
+          <div class="canCard">
+            <div class="canLabel">Classic</div>
+            <img
+              class="canImg"
+              src="https://commons.wikimedia.org/wiki/Special:FilePath/Coca-cola%2050cl%20can%20-%20Italia.jpg"
+              alt=""
+              loading="lazy"
+              decoding="async"
+              referrerpolicy="no-referrer"
+            />
+          </div>
+
+          <div class="canCard">
+            <div class="canLabel">Diet</div>
+            <img
+              class="canImg"
+              src="https://commons.wikimedia.org/wiki/Special:FilePath/Diet-Coke-Can.jpg"
+              alt=""
+              loading="lazy"
+              decoding="async"
+              referrerpolicy="no-referrer"
+            />
+          </div>
+
+          <div class="canCard">
+            <div class="canLabel">Zero Sugar</div>
+            <img
+              class="canImg"
+              src="https://commons.wikimedia.org/wiki/Special:FilePath/Coca-cola%20zero%20sugar.jpg"
+              alt=""
+              loading="lazy"
+              decoding="async"
+              referrerpolicy="no-referrer"
+            />
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="content">
+      <section class="section">
+        <h2>Popular varieties</h2>
+        <p class="note">
+          Numbers below are typical nutrition facts for a 12 oz can unless
+          noted.
+        </p>
+
+        <div class="grid">
+          <article class="card">
+            <h3>Coca-Cola Classic</h3>
+            <ul class="list">
+              <li>Calories 140</li>
+              <li>Sugar 39 g</li>
+              <li>Caffeine 34 mg</li>
+              <li>Sweetener HFCS</li>
+            </ul>
+            <p class="fact">
+              Fun fact: Coke launched in 1886 and became globally iconic through
+              bottling and advertising.
+            </p>
+          </article>
+
+          <article class="card">
+            <h3>Diet Coke</h3>
+            <ul class="list">
+              <li>Calories 0</li>
+              <li>Sugar 0 g</li>
+              <li>Caffeine 46 mg</li>
+              <li>Sweetener Aspartame</li>
+            </ul>
+            <p class="fact">Fun fact: Diet Coke has its own flavor profile.</p>
+          </article>
+
+          <article class="card">
+            <h3>Coke Zero Sugar</h3>
+            <ul class="list">
+              <li>Calories 0</li>
+              <li>Sugar 0 g</li>
+              <li>Caffeine 34 mg</li>
+              <li>Sweeteners Aspartame and Ace K</li>
+            </ul>
+            <p class="fact">
+              Fun fact: Zero Sugar aims to taste closer to classic Coke.
+            </p>
+          </article>
+
+          <article class="card">
+            <h3>Cherry Coke</h3>
+            <ul class="list">
+              <li>Calories 150</li>
+              <li>Sugar 42 g</li>
+              <li>Caffeine 34 mg</li>
+              <li>Flavor Cherry</li>
+            </ul>
+            <p class="fact">
+              Fun fact: Cherry Coke became a permanent flavor in the mid 1980s.
+            </p>
+          </article>
+
+          <article class="card">
+            <h3>Vanilla Coke</h3>
+            <ul class="list">
+              <li>Calories 150</li>
+              <li>Sugar 39 g</li>
+              <li>Caffeine 34 mg</li>
+              <li>Flavor Vanilla</li>
+            </ul>
+            <p class="fact">
+              Fun fact: Vanilla twists go back to soda fountain mixes.
+            </p>
+          </article>
+
+          <article class="card">
+            <h3>Mexican Coke (Glass Bottle)</h3>
+            <ul class="list">
+              <li>Calories 150 (12 oz)</li>
+              <li>Sugar 39 g</li>
+              <li>Caffeine 34 mg</li>
+              <li>Sweetener Cane sugar (common)</li>
+            </ul>
+            <p class="fact">
+              Fun fact: Many people prefer the taste of Mexican Coke. Always
+              check the label because ingredients can vary by market.
+            </p>
+          </article>
+
+          <article class="card">
+            <h3>Caffeine Free Classic</h3>
+            <ul class="list">
+              <li>Calories 140</li>
+              <li>Sugar 39 g</li>
+              <li>Caffeine 0 mg</li>
+              <li>Sweetener HFCS</li>
+            </ul>
+            <p class="fact">
+              Fun fact: Great for people who want classic taste without
+              caffeine.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>Nutrition comparison table</h2>
+        <div
+          class="tableWrap"
+          role="region"
+          aria-label="Coca-Cola nutrition comparison table"
+          tabindex="0"
+        >
+          <table>
+            <thead>
+              <tr>
+                <th>Variety</th>
+                <th>Serving</th>
+                <th>Calories</th>
+                <th>Sugar</th>
+                <th>Caffeine</th>
+                <th>Sweeteners</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Coca-Cola Classic</td>
+                <td>12 oz</td>
+                <td>140</td>
+                <td>39 g</td>
+                <td>34 mg</td>
+                <td>HFCS</td>
+              </tr>
+              <tr>
+                <td>Diet Coke</td>
+                <td>12 oz</td>
+                <td>0</td>
+                <td>0 g</td>
+                <td>46 mg</td>
+                <td>Aspartame</td>
+              </tr>
+              <tr>
+                <td>Coke Zero Sugar</td>
+                <td>12 oz</td>
+                <td>0</td>
+                <td>0 g</td>
+                <td>34 mg</td>
+                <td>Aspartame and Ace K</td>
+              </tr>
+              <tr>
+                <td>Cherry Coke</td>
+                <td>12 oz</td>
+                <td>150</td>
+                <td>42 g</td>
+                <td>34 mg</td>
+                <td>HFCS</td>
+              </tr>
+              <tr>
+                <td>Vanilla Coke</td>
+                <td>12 oz</td>
+                <td>150</td>
+                <td>39 g</td>
+                <td>34 mg</td>
+                <td>HFCS</td>
+              </tr>
+              <tr>
+                <td>Mexican Coke</td>
+                <td>12 oz</td>
+                <td>150</td>
+                <td>39 g</td>
+                <td>34 mg</td>
+                <td>Cane sugar (common)</td>
+              </tr>
+              <tr>
+                <td>Caffeine Free Classic</td>
+                <td>12 oz</td>
+                <td>140</td>
+                <td>39 g</td>
+                <td>0 mg</td>
+                <td>HFCS</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">
+          Nutrition values shown are examples. Always verify with the product
+          label.
+        </p>
+      </section>
+
+      <section class="section">
+        <h2>Quick facts</h2>
+        <div class="facts">
+          <div class="chip">Coke was invented in 1886</div>
+          <div class="chip">Caffeine varies by variety</div>
+          <div class="chip">Zero sugar uses non sugar sweeteners</div>
+          <div class="chip">Flavors include cherry and vanilla</div>
+          <div class="chip">Nutrition can vary by country</div>
+          <div class="chip">
+            Mexican Coke is often sweetened with cane sugar
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>
+        Static demo page for Azure hosting. Not affiliated with The Coca-Cola
+        Company.
+      </p>
+    </footer>
+  </body>
+</html>
